@@ -1,0 +1,20 @@
+{
+  "name": "eman-portal",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["client", "server", "shared"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "npm run build && cd server && npx tsx src/index.ts",
+    "setup": "cd server && npx drizzle-kit push && npx tsx src/db/seed.ts",
+    "db:push": "cd server && npx drizzle-kit push",
+    "db:seed": "cd server && npx tsx src/db/seed.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
